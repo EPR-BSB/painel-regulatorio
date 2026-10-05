@@ -269,7 +269,7 @@
       onkeydown="if(event.key==='Enter') doLogin()">
     <button onclick="doLogin()">Entrar</button>
     <div class="login-error" id="login-error">❌ Senha incorreta. Tente novamente.</div>
-    <div class="version">Grupo EPR · Gerado em 14/08/2026</div>
+    <div class="version">Grupo EPR · Gerado em 05/10/2026</div>
   </div>
 </div>
 
@@ -316,7 +316,7 @@
     </div>
   </div>
   <div class="right">
-    <div class="date-badge">Atualizado em<br><b>14/08/2026</b></div>
+    <div class="date-badge">Atualizado em<br><b>05/10/2026</b></div>
     <button class="logout-btn" onclick="doLogout()">🔒 Sair</button>
   </div>
 </div>
@@ -356,9 +356,37 @@
     <button class="df-btn" onclick="dashAgencia(this,'ABCR')" data-ag="ABCR">ABCR</button>
   </div>
 
+  <!-- Estrutura ABCR -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;">
+    <div style="background:#E8F2EF;border-radius:var(--radius);padding:14px 18px;border-left:4px solid #1B3A5C;display:flex;align-items:center;gap:14px;">
+      <div style="font-size:26px;">🏛️</div>
+      <div>
+        <div style="font-size:28px;font-weight:800;color:#1B3A5C;line-height:1;">7</div>
+        <div style="font-size:11px;font-weight:700;color:#607385;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;">Comitês ABCR</div>
+        <div style="font-size:10px;color:#607385;margin-top:1px;">EPR representa em todos</div>
+      </div>
+    </div>
+    <div style="background:#EBF2FA;border-radius:var(--radius);padding:14px 18px;border-left:4px solid #7DB5A0;display:flex;align-items:center;gap:14px;">
+      <div style="font-size:26px;">💬</div>
+      <div>
+        <div style="font-size:28px;font-weight:800;color:#1B3A5C;line-height:1;">3</div>
+        <div style="font-size:11px;font-weight:700;color:#607385;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;">Fóruns ABCR</div>
+        <div style="font-size:10px;color:#607385;margin-top:1px;">PPCS · Legislativo · MG</div>
+      </div>
+    </div>
+    <div style="background:#F0E8F8;border-radius:var(--radius);padding:14px 18px;border-left:4px solid #5E3080;display:flex;align-items:center;gap:14px;">
+      <div style="font-size:26px;">🔧</div>
+      <div>
+        <div style="font-size:28px;font-weight:800;color:#1B3A5C;line-height:1;">8</div>
+        <div style="font-size:11px;font-weight:700;color:#607385;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;">Forças de Trabalho</div>
+        <div style="font-size:10px;color:#607385;margin-top:1px;">Reforma Trib. · Licenc. e outros</div>
+      </div>
+    </div>
+  </div>
+
   <!-- KPIs -->
   <div class="kpi-grid" style="margin-bottom:16px">
-    <div class="kpi navy" id="d-kpi-reun"><span class="kpi-label">Reuniões Realizadas</span><span class="kpi-val" id="d-reun-val">55</span></div>
+    <div class="kpi navy" id="d-kpi-reun"><span class="kpi-label">Reuniões Realizadas</span><span class="kpi-val" id="d-reun-val">121</span></div>
     <div class="kpi green" id="d-kpi-contrib"><span class="kpi-label">Contribuições Enviadas</span><span class="kpi-val" id="d-contrib-val">18</span></div>
     <div class="kpi" style="border-left-color:var(--epr-sage)"><span class="kpi-label">% Contribuição EPR</span><span class="kpi-val">100%</span></div>
     <div class="kpi teal"><span class="kpi-label">Representantes EPR</span><span class="kpi-val">24</span></div>
@@ -393,12 +421,12 @@
 
     <div class="table-wrap" style="padding:16px;margin-bottom:0">
       <div class="sec-title" style="margin-top:0;padding-top:0">🏆 Comitês e fóruns mais ativos</div>
-      <div id="rank-comites"></div>
+      <div id="rank-comites" style="max-height:280px;overflow-y:auto;padding-right:4px;"></div>
     </div>
 
     <div class="table-wrap" style="padding:16px;margin-bottom:0">
       <div class="sec-title" style="margin-top:0;padding-top:0">🏷️ Temas mais recorrentes</div>
-      <div id="rank-temas"></div>
+      <div id="rank-temas" style="max-height:280px;overflow-y:auto;padding-right:4px;"></div>
     </div>
 
   </div>
@@ -408,8 +436,8 @@
 <!-- REUNIÕES -->
 <section class="tab-panel" id="tab-reunioes">
   <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:16px;">
-    <div class="kpi"><span class="kpi-label">Reuniões Realizadas</span><span class="kpi-val">55</span></div>
-    <div class="kpi" style="border-left-color:#7DB5A0"><span class="kpi-label">% com Participação EPR</span><span class="kpi-val">100%</span></div>
+    <div class="kpi"><span class="kpi-label">Reuniões Realizadas</span><span class="kpi-val">121</span></div>
+    <div class="kpi" style="border-left-color:#7DB5A0"><span class="kpi-label">% com Participação EPR</span><span class="kpi-val">99%</span></div>
   </div>
 
   <!-- Filtros da aba reuniões -->
@@ -744,6 +772,14 @@
           <td style="font-size:11px">Luciano Lourenço I Carlos Framarim</td>
           <td>-</td>
         </tr>
+        <tr data-ag="ABCR">
+          <td>21/07/2026</td><td>10:00:00</td><td>12:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Comitê de Sustentabilidade ABCR</td><td>Sustentabilidade</td>
+          <td><span class="badge badge-abcr">ABCR</span></td>
+          <td style="font-size:11px">Flávia Amado</td>
+          <td>-</td>
+        </tr>
         <tr data-ag="TODOS">
           <td>22/07/2026</td><td>14:00:00</td><td>14:30:00</td>
           <td><span class="badge badge-virtual">Virtual</span></td>
@@ -878,7 +914,527 @@
           <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
           <td><span class="badge badge-transv">Transversal</span></td>
           <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>15/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>16/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>17/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="ABCR">
+          <td>17/08/2026</td><td>16:00:00</td><td>18:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>59ª Reunião ordinária do CDMR</td><td>CDMR</td>
+          <td><span class="badge badge-abcr">ABCR</span></td>
+          <td style="font-size:11px">Bruna Rodrigues</td>
           <td>Luciano Lourenço</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>18/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Luciano Lourenço</td>
+        </tr>
+        <tr data-ag="ABCR">
+          <td>18/08/2026</td><td>10:00:00</td><td>12:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Comitê de Sustentabilidade ABCR</td><td>Sustentabilidade</td>
+          <td><span class="badge badge-abcr">ABCR</span></td>
+          <td style="font-size:11px">Flávia Amado</td>
+          <td>-</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>19/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Luciano Lourenço</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>19/08/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Coalizão pela Seg. Viária - Vertical usuários vulneráveis #2 Diagnóstico</td><td>Coalizão</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Leticia</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>19/08/2026</td><td>17:00:00</td><td>18:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Fórum Free Flow | Comunicação – CNH do Brasil</td><td>CIS</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Pablo Solano</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>20/08/2026</td><td>17:00:00</td><td>18:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Fórum Free Flow | Comunicação – CNH do Brasil</td><td>CIS</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Pablo Solano</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>20/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Luciano Lourenço</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>20/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Contribuições NBR15486</td><td>—</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">—</td>
+          <td>—</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>20/08/2026</td><td>14:00:00</td><td>15:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Comitê de Imagem Setorial ABCR</td><td>CEI</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Pablo Solano</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>21/08/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Reunião de Alinhamento do Fórum de Minas Gerais | Devolutiva e resultado das primeiras contribuições</td><td>Fórum Minas Gerais</td>
+          <td><span class="badge badge-transv">ARTEMIG</span></td>
+          <td style="font-size:11px">Bruna Rodrigues</td>
+          <td>Luciano Lourenço</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>21/08/2026</td><td>17:00:00</td><td>18:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Fórum Free Flow | Comunicação – CNH do Brasil</td><td>CIS</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Pablo Solano</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>25/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>25/08/2026</td><td>17:00:00</td><td>18:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Fórum Free Flow | Comunicação – CNH do Brasil</td><td>CIS</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Pablo Solano</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>25/08/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>ABCR e ABEPAM | Free Flow - CNH do Brasil</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>26/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>26/08/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>ABCR<>concessionárias | Melhorias integração CNH do Brasil</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>26/08/2026</td><td>17:00:00</td><td>18:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Fórum Free Flow | Comunicação – CNH do Brasil</td><td>CIS</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Pablo Solano</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>27/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Luciano Lourenço</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>27/08/2026</td><td>09:00:00</td><td>10:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Reunião ordinária do Comitê de Segurança e Qualidade Operacional</td><td>CSQO</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Bruna Rodrigues</td>
+          <td>—</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>27/08/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>ABCR<>concessionárias | Melhorias integração CNH do Brasil</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>27/08/2026</td><td>17:00:00</td><td>18:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Fórum Free Flow | Comunicação – CNH do Brasil</td><td>CIS</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Pablo Solano</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>28/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>CheckPoint: Homoloçação Free Flow</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>28/08/2026</td><td>17:00:00</td><td>18:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Fórum Free Flow | Comunicação – CNH do Brasil</td><td>CIS</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Pablo Solano</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>28/08/2026</td><td>11:00:00</td><td>12:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Prévia ABCR e ABEPAM | Free Flow - CNH do Brasil</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>28/08/2026</td><td>14:30:00</td><td>16:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>GT Formação, Educação, Comunicação - Reunião #1 Diagnóstico - Coalizão pela Seg. Viária</td><td>Coalizão</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Leticia</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>28/08/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>ABCR e ABEPAM | Free Flow - CNH do Brasil</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>31/08/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>01/09/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>02/09/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>03/09/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="ANTT">
+          <td>03/09/2026</td><td>14:00:00</td><td>16:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Reunião Técnica para Esclarecimento de Dúvidas - Pontos Focais das Concessionárias</td><td>CDMR</td>
+          <td><span class="badge badge-antt">ANTT</span></td>
+          <td style="font-size:11px">Bruna Rodrigues</td>
+          <td>—</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>04/09/2026</td><td>09:00:00</td><td>09:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>04/09/2026</td><td>14:30:00</td><td>15:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Atualizações PEC sobre a escala 6x1</td><td>CDMR</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Bruna Rodrigues</td>
+          <td>—</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>08/09/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Alinhamento | Manifestação oral Reunião Participativa PER</td><td>CDMR</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Luciano Lourenço</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>09/09/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>09/09/2026</td><td>10:00:00</td><td>11:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>GT Advocay - Coalizão pela seg. viária - diagnóstico</td><td>Coalizão</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Leticia</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>11/09/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>11/09/2026</td><td>10:30:00</td><td>11:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Alinhamento de comunicação - ABCR / ANTT</td><td>CIS</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Pablo Solano</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>11/09/2026</td><td>17:00:00</td><td>18:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Forum Free Flow | Notificação extra-judicial ConectCar</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>14/09/2026</td><td>14:00:00</td><td>14:45:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>GT Advocay - Coalizão pela seg. viária - diagnóstico #2</td><td>Coalizão</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Bruna Rodrigues</td>
+          <td>-</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>14/09/2026</td><td>16:00:00</td><td>18:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>60ª Reunião ordinária do CDMR</td><td>CDMR</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Luciano Lourenço</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>15/09/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>15/09/2026</td><td>10:00:00</td><td>11:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Comitê de Sustentabilidade ABCR | Reunião Ordinária</td><td>Sustentabilidade</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Flávia Amado</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>15/09/2026</td><td>14:00:00</td><td>15:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Alinhamento | Projeto Velocidade Média</td><td>CSQO</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Bruna Rodrigues</td>
+          <td>—</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>16/09/2026</td><td>15:00:00</td><td>16:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Comitê de Imagem Setorial ABCR</td><td>CIS</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Pablo Solano</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>16/09/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Kickoff - Agenda Infralegal de Licenciamento Ambiental nas Concessões de Rodovias</td><td>Sustentabilidade</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Flávia Amado</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>16/09/2026</td><td>15:00:00</td><td>16:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Reunião de Fechamento da Minuta de Novos Investimentos | Fórum MG</td><td>Fórum Minas Gerais</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Luciano Lourenço</td>
+          <td>—</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>17/09/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>17/09/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Alinhamento Setorial | TS ANTT 04 - ARR Meios de Pagamento Pedágio</td><td>PPCS</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Bruna Rodrigues</td>
+          <td>—</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>18/09/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>ABCR e ABEPAM | Free Flow - CNH do Brasil</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>18/09/2026</td><td>15:00:00</td><td>16:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Proposta Setorial para Sinalização dos Meios de Pagamento nas Praças de Pedágio</td><td>CSQO</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Mariana Rios</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>22/09/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>24/09/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>25/09/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>RP 05/2026 (Substituição Projetos PER) | Alinhamento Pós RP e 1ª Rodada de Manifestações</td><td>CDMR</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Luciano Lourenço/Roberto Longman</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>28/09/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Alinhamento proposta ABEPAM para tratamento dos rejeites por categoria</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>—</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>29/09/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Checkpoint – CNH do Brasil | Fórum Free Flow ABCR</td><td>FF Free Flow</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Alexandre Cabenaghi</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>29/09/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>GT Formação, Educação, Comunicação - Sessão #2</td><td>Coalizão</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Bruna Rodrigues</td>
+          <td>—</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>30/09/2026</td><td>09:00:00</td><td>10:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>ABCR | Comitê de Engenharia e Infraestrutura - Reunião Ordinária</td><td>CEI</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Guillermo</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>30/09/2026</td><td>16:00:00</td><td>17:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Proposta Setorial para Sinalização dos Meios de Pagamento nas Praças de Pedágio (cont.)</td><td>CSOQ</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Nilton/ Mariana Rios</td>
+          <td>Bruna Rodrigues</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>01/10/2026</td><td>09:00:00</td><td>10:30:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Reunião ordinária do Comitê de Segurança e Qualidade Operacional</td><td>CSOQ</td>
+          <td><span class="badge badge-transv">Transversal</span></td>
+          <td style="font-size:11px">Bruna Rodrigues</td>
+          <td>—</td>
+        </tr>
+        <tr data-ag="TODOS">
+          <td>02/10/2026</td><td>10:00:00</td><td>11:00:00</td>
+          <td><span class="badge badge-virtual">Virtual</span></td>
+          <td>Agenda Regulatória: Tema 05 – Modernização Contratual: Mutabilidade e Revisões de Contratos | Reunião EPR-FIPE</td><td>FIPE</td>
+          <td><span class="badge badge-transv">ARTEMIG</span></td>
+          <td style="font-size:11px">Luciano Lourenço</td>
+          <td>Bruna Rodrigues</td>
         </tr></tbody>
   </table></div>
 </section>
@@ -1828,16 +2384,16 @@ function searchReps(q) {
 const AG_COLORS = ['#1B3A5C','#7DB5A0','#5A9485','#B5D4F4','#E8F2EF','#D6E4F7'];
 
 // Data from Python
-const BAR_DATA_FULL        = [0, 0, 6, 3, 9, 15, 9, 13, 0, 0, 0, 0];
+const BAR_DATA_FULL        = [0, 0, 6, 3, 9, 15, 10, 44, 32, 2, 0, 0];
 const CONTRIB_BAR_DATA_FULL = [0, 0, 3, 1, 3, 3, 2, 2, 0, 0, 0, 0];
 const AG_LABELS_FULL  = ['ABCR', 'ANTT', 'ARTEMIG', 'ARTESP', 'TRANSVERSAL'];
-const AG_COUNTS_FULL  = [4, 10, 2, 5, 33];
-const COMITES_LABELS  = ['FF Free Flow', 'CIS', 'CDMR', 'FT Eventrogramas', 'Fórum Free Flow'];
-const COMITES_COUNTS  = [12, 6, 5, 4, 4];
-const MAX_COMITE      = 12;
-const TEMAS_LABELS    = ['CheckPoint: Homoloçação Free Flow', 'Padronização dos Eventogramas', 'Bienal das Rodovias 2026', 'Consultas Públicas ARTESP Free-flow', 'Checkpoint 2: Eventograma ANTT'];
-const TEMAS_COUNTS    = [9, 3, 2, 1, 1];
-const MAX_TEMA        = 9;
+const AG_COUNTS_FULL  = [7, 11, 4, 5, 93];
+const COMITES_LABELS  = ['FF Free Flow', 'CIS', 'CDMR', 'CEI', 'CSQO', 'Coalizão', 'FT Eventrogramas', 'Fórum Free Flow', 'Sustentabilidade', 'Fórum PPCS', 'Conselho ABCR', 'CSUS', 'Fórum Minas Gerais', 'CSOQ', 'CSJ'];
+const COMITES_COUNTS  = [42, 15, 11, 6, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 1];
+const MAX_COMITE      = 42;
+const TEMAS_LABELS    = ['CheckPoint: Homoloçação Free Flow', 'Checkpoint – CNH do Brasil | Fórum Free ', 'Fórum Free Flow | Comunicação – CNH do B', 'Comitê de Imagem Setorial ABCR', 'Padronização dos Eventogramas', 'Reunião ordinária do Comitê de Segurança', 'ABCR e ABEPAM | Free Flow - CNH do Brasi', 'Bienal das Rodovias 2026', 'Comitê de Sustentabilidade ABCR', 'ABCR<>concessionárias | Melhorias integr', 'Consultas Públicas ARTESP Free-flow', 'Checkpoint 2: Eventograma ANTT', 'Atualiz. sobre possíveis suspensão de mu', 'Alteração do Representante EPR/ABCR', 'Alterações do Estatuto Social da ABCR'];
+const TEMAS_COUNTS    = [19, 12, 7, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 1, 1];
+const MAX_TEMA        = 19;
 const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 
 let dashPeriod = 'ano';
@@ -1983,13 +2539,24 @@ function getFilteredContrib() {
   return CONTRIB_BAR_DATA_FULL.reduce((a,b)=>a+b,0);
 }
 
+function getFilteredReunByAg() {
+  if (dashAg === 'TODOS') return getFilteredReunTotal();
+  const idx = AG_LABELS_FULL.indexOf(dashAg);
+  if (idx < 0) return 0;
+  // For agency filter we show the count for that agency
+  return AG_COUNTS_FULL[idx] || 0;
+}
+
 function updateAllWidgets() {
   // KPI reuniões
   const reunEl = document.getElementById('d-reun-val');
-  if (reunEl) reunEl.textContent = getFilteredReunTotal();
+  if (reunEl) reunEl.textContent = dashAg === 'TODOS' ? getFilteredReunTotal() : getFilteredReunByAg();
   // KPI contribuições
   const contribEl = document.getElementById('d-contrib-val');
   if (contribEl) contribEl.textContent = getFilteredContrib();
+  // Headline numbers
+  const hlReun = document.getElementById('hl-reun');
+  if (hlReun) hlReun.textContent = dashAg === 'TODOS' ? getFilteredReunTotal() : getFilteredReunByAg();
   // Bar chart
   if (chartMesInst) {
     chartMesInst.data.datasets[0].data = getBarData(dashPeriod);
